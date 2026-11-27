@@ -18,9 +18,10 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, "entry.png")
     shutil.copyfile(src, dst)
-    data = open(dst, "rb").read()
+    with open(dst, "rb") as fh:
+        data = fh.read()
     digest = hashlib.sha256(data).hexdigest()
-    assert digest == ART_SHA256, digest
+    assert digest == ART_SHA256, "sha256 mismatch: %s" % digest
     print("entry.png written (%d bytes, sha256 %s...)" % (len(data), digest[:12]))
 
 
